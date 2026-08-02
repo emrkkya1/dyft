@@ -1,0 +1,54 @@
+{
+  "name": "chain-app",
+  "version": "1.0.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@expo-google-fonts/dm-serif-display": "^0.4.2",
+    "@expo-google-fonts/manrope": "^0.4.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@supabase/supabase-js": "^2.111.0",
+    "@tanstack/react-query": "^5.101.4",
+    "expo": "~56.0.11",
+    "expo-clipboard": "~56.0.4",
+    "expo-constants": "~56.0.22",
+    "expo-crypto": "~56.0.4",
+    "expo-device": "~56.0.4",
+    "expo-font": "~56.0.7",
+    "expo-haptics": "~56.0.3",
+    "expo-linking": "~56.0.16",
+    "expo-notifications": "~56.0.22",
+    "expo-router": "~56.2.10",
+    "expo-secure-store": "~56.0.4",
+    "expo-splash-screen": "~56.0.14",
+    "expo-status-bar": "~56.0.4",
+    "lucide-react-native": "^1.28.0",
+    "nativewind": "^5.0.0-preview.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-css": "^3.0.1",
+    "react-native-reanimated": "4.3.1",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-svg": "15.15.4",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-worklets": "0.8.3",
+    "tailwindcss": "^4.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.1",
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3"
+  },
+  "private": false,
+  "overrides": {
+    "lightningcss": "1.30.1"
+  }
+}

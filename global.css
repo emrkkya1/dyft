@@ -1,0 +1,18 @@
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+
+@import 'nativewind/theme';
+
+@theme {
+  --color-paper: #F4F3ED;
+  --color-paper-raised: #FCFBF6;
+  --color-ink: #17201C;
+  --color-ink-muted: #68736C;
+  --color-rule: #D7DDD4;
+  --color-lime: #D8F04A;
+  --color-lime-deep: #A8BF1D;
+  --color-ice: #6F9CAD;
+  --color-ice-wash: #E2EFF1;
+  --color-break: #C55346;
+}
