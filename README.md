@@ -31,13 +31,13 @@ npx expo export --platform android
 
 ## Release
 
-The project is versioned at `1.0.0`. See [RELEASE_SETUP.md](RELEASE_SETUP.md) for EAS build, hosting, Android App Links, and Google Play steps. Never commit `.env`, SMTP credentials, Expo tokens, or signing keys.
+The project is versioned at `1.0.0`. Pushing a matching `v*` tag runs the GitHub Actions native Android build and attaches an installable APK to the GitHub Release. See [RELEASE_SETUP.md](RELEASE_SETUP.md) for build, hosting, Android App Links, and Google Play steps. Never commit `.env`, SMTP credentials, GitHub secrets, or signing keys.
 
 ## Stack
 
 - Expo SDK 56, Expo Router, React Native, TypeScript, NativeWind
 - Supabase Auth, Postgres, RLS, Edge Functions, and Cron
-- Expo Notifications and EAS Build
+- Expo Notifications and GitHub Actions Android builds
 
 ## License
 

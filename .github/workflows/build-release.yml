@@ -1,30 +1,94 @@
-name: Build Android Release
+name: Build and Release APK
 
 on:
+  push:
+    tags:
+      - 'v*'
   workflow_dispatch:
-    inputs:
-      profile:
-        description: EAS build profile
-        required: true
-        default: preview
-        type: choice
-        options:
-          - preview
-          - production
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  version-check:
+    name: Check release version
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: version
+        run: |
+          VERSION=$(jq -r '.expo.version' app.json)
+          TAG="${GITHUB_REF_NAME}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then TAG="v$VERSION"; fi
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "Tag $TAG does not match app.json version $VERSION" >&2
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build Android APK
+    needs: version-check
+    runs-on: ubuntu-latest
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      GRADLE_OPTS: -Dorg.gradle.daemon=false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.version-check.outputs.tag }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - uses: expo/expo-github-action@v8
+      - uses: actions/setup-java@v4
         with:
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
+          distribution: zulu
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
       - run: npm ci
-      - run: npm run typecheck
-      - run: eas build --platform android --profile ${{ inputs.profile }} --non-interactive --no-wait
+      - run: npx expo prebuild --platform android --no-install
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('android/**/*.gradle*', 'android/**/gradle-wrapper.properties') }}
+          restore-keys: ${{ runner.os }}-gradle-
+      - run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dyft-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 14
+
+  release:
+    name: Publish GitHub release
+    needs: [version-check, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: dyft-apk
+          path: .
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.version-check.outputs.tag }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" ./app-release.apk#dyft-$TAG.apk --clobber --repo "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" ./app-release.apk#dyft-$TAG.apk --repo "$GITHUB_REPOSITORY" --title "DYFT $TAG" --generate-notes
+          fi
+          git tag -f latest "$TAG"
+          git push origin latest --force

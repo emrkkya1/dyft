@@ -4,19 +4,16 @@
 
 1. Create the `emrkkya1/dyft` GitHub repository and push the `main` branch.
 2. Push the project, including `package-lock.json`, but never `.env`.
-3. In **Settings > Secrets and variables > Actions**, add `EXPO_TOKEN` from `eas login` / Expo account settings.
+3. In **Settings > Secrets and variables > Actions**, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` so released APKs connect to the live backend.
 4. Confirm the **Quality** workflow passes on the first push. It runs install, strict TypeScript, Expo Doctor, and an Android production bundle export.
-5. Create the `v1.0.0` GitHub release after the Quality workflow passes.
-6. Use **Actions > Build Android Release > Run workflow** with `preview` for an installable APK or `production` for a Play Store AAB build.
+5. Bump `app.json` and `package.json` to the next matching version, commit, and push an annotated tag such as `v1.0.1`.
+6. The **Build and Release APK** workflow prebuilds Android, builds an arm64 release APK with a 4 GB Gradle heap, uploads it as an artifact, and attaches `dyft-v1.0.1.apk` to the GitHub Release.
 
-## EAS
+## Android CI builds
 
-1. Install EAS CLI: `npm install -g eas-cli`.
-2. From this directory run `eas login`.
-3. Run `eas init`; this creates the Expo project and adds `extra.eas.projectId` to app configuration. Commit that non-secret project ID.
-4. Run `eas build --platform android --profile preview` for a tester APK.
-5. Run `eas build --platform android --profile production` for the signed Play Store AAB.
-6. Keep Android credentials managed by EAS. Do not commit a keystore.
+1. No EAS account or EAS build is used.
+2. GitHub Actions runs `npx expo prebuild --platform android --no-install`, then Gradle's `assembleRelease` task with Java 17 and `-Xmx4096m` memory limits.
+3. The generated APK is installable for internal testing. Before Google Play submission, configure an upload keystore as GitHub Actions secrets and switch the Gradle release signing configuration from its generated default.
 
 ## Static Hosting and App Links
 

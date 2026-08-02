@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { Image } from 'react-native';
 import { Link2 } from 'lucide-react-native';
 
 import { Pressable, Text, View, SafeAreaView } from '@/tw';
@@ -8,7 +9,7 @@ export default function WelcomeScreen(): React.ReactNode {
     <SafeAreaView className="flex-1 bg-paper" edges={['top', 'bottom']}>
       <View className="flex-1 justify-between px-6 py-10">
         <View className="gap-5">
-          <Text className="text-sm font-bold uppercase tracking-[3px] text-ink-muted">DYFT</Text>
+          <View className="flex-row items-center gap-3"><Image accessibilityLabel="DYFT logo" source={require('../../logo-dyft.png')} style={{ height: 44, width: 44 }} /><Text className="text-sm font-bold uppercase tracking-[3px] text-ink-muted">DYFT</Text></View>
           <View className="gap-2">
             <Text className="text-5xl font-bold leading-[52px] text-ink">Do your thing.</Text>
             <Text className="text-5xl font-bold leading-[52px] text-ink">Don't ruin ours.</Text>
