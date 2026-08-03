@@ -18,7 +18,7 @@ DYFT uses Supabase email OTP authentication. Supabase's built-in email sender is
 | Sender email | Your verified Brevo sender address |
 | Sender name | `DYFT` |
 
-5. In **Authentication > Email Templates > Magic Link**, use a six-digit OTP template with `{{ .Token }}`. Do not use `{{ .ConfirmationURL }}` because the app verifies email codes with `verifyOtp`.
+5. In **Authentication > Email Templates > Magic Link**, use the eight-digit OTP template with `{{ .Token }}`. Do not use `{{ .ConfirmationURL }}` because the app verifies email codes with `verifyOtp`.
 6. In **Authentication > URL Configuration**, add `dyft://` to additional redirect URLs. Add the final HTTPS App Link URL when the public domain is available.
 7. Send a test OTP to an address you control, enter it in DYFT, and verify profile creation succeeds.
 
