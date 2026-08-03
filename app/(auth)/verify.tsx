@@ -21,7 +21,7 @@ export default function VerifyScreen(): React.ReactNode {
 
   return (
     <SafeAreaView className="flex-1 bg-paper" edges={['top', 'bottom']}>
-      <View className="flex-1 gap-8 px-6 py-10"><View className="gap-3"><Text className="text-4xl text-ink" style={{ fontFamily: 'DMSerifDisplay_400Regular' }}>Check your inbox.</Text><Text className="text-base text-ink-muted">Enter the code sent to {email}.</Text></View><TextInput autoFocus className="rounded-3xl border border-rule bg-paper-raised px-4 py-4 text-center text-2xl font-bold tracking-[8px] text-ink" keyboardType="number-pad" maxLength={6} onChangeText={setToken} value={token} /><Pressable className="items-center rounded-[22px] bg-lime px-5 py-4 disabled:opacity-40" disabled={token.length !== 6} onPress={verify}><Text className="text-base text-ink" style={{ fontFamily: 'Manrope_700Bold' }}>Verify code</Text></Pressable></View>
+      <View className="flex-1 gap-8 px-6 py-10"><View className="gap-3"><Text className="text-4xl text-ink" style={{ fontFamily: 'DMSerifDisplay_400Regular' }}>Check your inbox.</Text><Text className="text-base text-ink-muted">Enter the code sent to {email}, or open the secure sign-in link.</Text></View><TextInput autoFocus className="rounded-3xl border border-rule bg-paper-raised px-4 py-4 text-center text-2xl font-bold tracking-[8px] text-ink" keyboardType="number-pad" maxLength={6} onChangeText={setToken} value={token} /><Pressable className="items-center rounded-[22px] bg-lime px-5 py-4 disabled:opacity-40" disabled={token.length !== 6} onPress={verify}><Text className="text-base text-ink" style={{ fontFamily: 'Manrope_700Bold' }}>Verify code</Text></Pressable></View>
     </SafeAreaView>
   );
 }

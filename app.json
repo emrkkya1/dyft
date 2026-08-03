@@ -2,7 +2,7 @@
   "expo": {
     "name": "DYFT",
     "slug": "chain-app",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./logo-dyft.png",
     "scheme": "dyft",
@@ -13,7 +13,7 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#D7FF2F",
-        "foregroundImage": "./logo-dyft.png"
+        "foregroundImage": "./assets/android-logo-foreground.png"
       },
       "package": "com.emrkkya1.chainapp",
       "predictiveBackGestureEnabled": false

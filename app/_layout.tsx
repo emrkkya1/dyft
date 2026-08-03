@@ -27,6 +27,7 @@ export default function RootLayout(): React.ReactNode {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="index" />
         <Stack.Screen name="(auth)" />
+        <Stack.Screen name="auth/callback" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="chain/create" options={{ presentation: 'modal' }} />
         <Stack.Screen name="chain/day" options={{ presentation: 'modal' }} />
